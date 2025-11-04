@@ -1,0 +1,19 @@
+# Configuración de cobertura de tests
+# Este archivo define qué archivos incluir/excluir del reporte de cobertura
+
+# Incluir todos los archivos en lib/
+include:
+  - lib/**/*.dart
+
+# Excluir archivos generados y configuración
+exclude:
+  - lib/**/*.g.dart
+  - lib/**/*.freezed.dart
+  - lib/main.dart
+  - lib/app/app.dart
+
+# Configuración adicional
+coverage:
+  # Nivel mínimo de cobertura esperado (opcional)
+  minimum_coverage: 70
+

@@ -1,0 +1,16 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:todo_riverpod/data/data_source/db/local_datasource_impl.dart';
+import 'package:todo_riverpod/data/entities/entities.dart';
+
+abstract class BaseDataSource {
+  Future<List<TaskEntity>> getTasks(int userId);
+  Future<bool> addTask(TaskEntity task);
+  Future<bool> updateTask(TaskEntity task);
+  Future<bool> deleteTask(int id);
+  Future<UserEntity?> signIn(String username);
+  Future<UserEntity?> signUp(String username, String password);
+}
+
+final localDataSourceProvider = Provider<BaseDataSource>((ref) {
+  return LocalDataSource();
+});

@@ -1,0 +1,71 @@
+# Workflow de GitHub Actions para ejecutar tests automáticamente
+# Este archivo es un ejemplo que puedes usar en tu proyecto
+
+name: Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    name: Tests Unitarios
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Configurar Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.9.2'
+        channel: 'stable'
+    
+    - name: Verificar versión de Flutter
+      run: flutter --version
+    
+    - name: Instalar dependencias
+      run: flutter pub get
+    
+    - name: Generar mocks
+      run: flutter pub run build_runner build --delete-conflicting-outputs
+    
+    - name: Ejecutar tests unitarios
+      run: flutter test
+    
+    - name: Generar reporte de cobertura
+      run: flutter test --coverage
+    
+    - name: Subir reporte de cobertura
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage/lcov.info
+        fail_ci_if_error: false
+
+  integration-test:
+    name: Tests de Integración
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Configurar Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.9.2'
+        channel: 'stable'
+    
+    - name: Instalar dependencias
+      run: flutter pub get
+    
+    - name: Generar mocks
+      run: flutter pub run build_runner build --delete-conflicting-outputs
+    
+    - name: Ejecutar tests de integración
+      uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: 29
+        script: flutter test integration_test/
+
